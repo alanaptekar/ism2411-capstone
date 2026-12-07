@@ -133,6 +133,8 @@ print(
 
 # Business Question #1
 
+#   1. How does spending compare from the beginning to the end of the year?
+
 import matplotlib.pyplot as plt
 import os
 
@@ -149,7 +151,7 @@ monthly_spending.plot(kind="bar")
 
 plt.title("Company Spending Throughout the Year")
 plt.xlabel("Month")
-plt.ylabel("Total Spending (Millions of$)")
+plt.ylabel("Total Spending (Millions of $)")
 plt.xticks(
     range(12),
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -163,11 +165,14 @@ plt.tight_layout()
 plt.savefig("charts/q5_monthly_spending.png")
 plt.show()
 
-# The months that have the most money spent are January and Decermber, which is likely due to
-# fiscal calendars ending in December or January. The other most popular months are March, June and
-# September, which are companies in quarterly fiscal calendars.
+# January drove $2,827,956.19 in spending, which is 71.00% above the monthly average.
+# December drove $2,413,923.74 in spending, which is 45.96% above the monthly average.
+# January and December had the highest spending, possibly due to companies following
+# fiscal calendars.
 
 # Business Question #2
+
+# 2. Which department spends the most on transactions?
 
 department_spending = (
     df.groupby("department")["amount"]
@@ -189,10 +194,13 @@ plt.tight_layout()
 plt.savefig("charts/q6_department_spending.png")
 plt.show()
 
-# The department that spends the most money is the IT department, which is likely due to the high
-# cost of software and hardware. 
+# The Information Technology department drove $4,887,065.74 in spending, which is 72.38% above the average.
+# Marketing drove $3,806,555.76 in spending, which is 34.26% above the average.
+# Information Technology had the highest spending, likely due to the high costs of software and hardware.
 
 # Business Question #3
+
+# 3. Which vendors have the most transactions?
 
 vendor_transactions = (
     df.groupby("vendor")
@@ -233,9 +241,10 @@ plt.tight_layout()
 
 plt.savefig("charts/q7_vendor_transactions.png")
 plt.show()
-
-# The Companies with the most transactions are Suncoast Travel Group and Skyway Air Partners,
-# which are travel companies. However, they are #8 and #9 in total spending in the company.
+# Suncoast Travel Group had 451 transactions, which is 46.73% above the company average.
+# Skyway Air Partners had 446 transactions, which is 45.10% above the company average.
+# Suncoast Travel Group drove $573,274.68 in spending, while Skyway Air Partners drove $578,485.24.
+# Despite having the most transactions, Suncoast ranked 10th and Skyway ranked 9th in total company spending.
 
 # CLEAN DATA CHECK
 
